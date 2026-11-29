@@ -1,6 +1,6 @@
 {
     "name": "Elegoo",
-    "version": "01.05.03.05",
+    "version": "01.05.03.06",
     "force_update": "0",
     "description": "Elegoo configurations",
     "machine_model_list": [
@@ -1429,6 +1429,26 @@
             "sub_path": "filament/ECC/Elegoo Rapid TPU 95A @ECC.json"
         },
         {
+            "name": "Elegoo PLA Glow @ECC",
+            "sub_path": "filament/ECC/Elegoo PLA Glow @ECC.json"
+        },
+        {
+            "name": "Elegoo PLA Translucent @ECC",
+            "sub_path": "filament/ECC/Elegoo PLA Translucent @ECC.json"
+        },
+        {
+            "name": "Elegoo PETG HF @ECC",
+            "sub_path": "filament/ECC/Elegoo PETG HF @ECC.json"
+        },
+        {
+            "name": "Elegoo ASA-CF @ECC",
+            "sub_path": "filament/ECC/Elegoo ASA-CF @ECC.json"
+        },
+        {
+            "name": "Elegoo PET-CF @ECC",
+            "sub_path": "filament/ECC/Elegoo PET-CF @ECC.json"
+        },
+        {
             "name": "Elegoo PLA @EC",
             "sub_path": "filament/EC/Elegoo PLA @EC.json"
         },
@@ -2143,6 +2163,46 @@
         {
             "name": "Generic PLA Matte @Elegoo",
             "sub_path": "filament/Generic/Generic PLA Matte @Elegoo.json"
+        },
+        {
+            "name": "Generic PETG @Elegoo Centauri Carbon",
+            "sub_path": "filament/Generic/Generic PETG @Elegoo Centauri Carbon.json"
+        },
+        {
+            "name": "Generic ASA @Elegoo Centauri Carbon",
+            "sub_path": "filament/Generic/Generic ASA @Elegoo Centauri Carbon.json"
+        },
+        {
+            "name": "Generic PCTG @Elegoo Centauri Carbon",
+            "sub_path": "filament/Generic/Generic PCTG @Elegoo Centauri Carbon.json"
+        },
+        {
+            "name": "Generic HIPS @Elegoo Centauri Carbon",
+            "sub_path": "filament/Generic/Generic HIPS @Elegoo Centauri Carbon.json"
+        },
+        {
+            "name": "Generic PP @Elegoo Centauri Carbon",
+            "sub_path": "filament/Generic/Generic PP @Elegoo Centauri Carbon.json"
+        },
+        {
+            "name": "Generic PP-CF @Elegoo Centauri Carbon",
+            "sub_path": "filament/Generic/Generic PP-CF @Elegoo Centauri Carbon.json"
+        },
+        {
+            "name": "Generic PVA @Elegoo Centauri Carbon",
+            "sub_path": "filament/Generic/Generic PVA @Elegoo Centauri Carbon.json"
+        },
+        {
+            "name": "Generic BVOH @Elegoo Centauri Carbon",
+            "sub_path": "filament/Generic/Generic BVOH @Elegoo Centauri Carbon.json"
+        },
+        {
+            "name": "Generic TPU 90A @Elegoo Centauri Carbon",
+            "sub_path": "filament/Generic/Generic TPU 90A @Elegoo Centauri Carbon.json"
+        },
+        {
+            "name": "Generic TPU 85A @Elegoo Centauri Carbon",
+            "sub_path": "filament/Generic/Generic TPU 85A @Elegoo Centauri Carbon.json"
         }
     ],
     "machine_list": [

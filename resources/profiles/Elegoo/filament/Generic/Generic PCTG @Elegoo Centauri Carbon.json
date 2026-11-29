@@ -1,0 +1,68 @@
+{
+	"type": "filament",
+	"name": "Generic PCTG @Elegoo Centauri Carbon",
+	"inherits": "Generic PETG @base",
+	"from": "system",
+	"setting_id": "GPCTG00",
+	"filament_id": "GPCTGB00",
+	"instantiation": "true",
+	"filament_type": [
+		"PCTG"
+	],
+	"pressure_advance": [
+		"0.024"
+	],
+	"nozzle_temperature": [
+		"255"
+	],
+	"nozzle_temperature_initial_layer": [
+		"255"
+	],
+	"nozzle_temperature_range_low": [
+		"230"
+	],
+	"nozzle_temperature_range_high": [
+		"270"
+	],
+	"hot_plate_temp": [
+		"80"
+	],
+	"hot_plate_temp_initial_layer": [
+		"80"
+	],
+	"textured_plate_temp": [
+		"80"
+	],
+	"textured_plate_temp_initial_layer": [
+		"80"
+	],
+	"fan_min_speed": [
+		"20"
+	],
+	"fan_max_speed": [
+		"40"
+	],
+	"fan_cooling_layer_time": [
+		"20"
+	],
+	"filament_max_volumetric_speed": [
+		"12"
+	],
+	"filament_density": [
+		"1.27"
+	],
+	"temperature_vitrification": [
+		"70"
+	],
+	"filament_cost": [
+		"30"
+	],
+	"filament_notes": [
+		"Elegoo Centauri Carbon starting point derived from sibling Elegoo presets and the Orca generic. Run flow-rate and max-volumetric-speed calibration for your spool."
+	],
+	"compatible_printers": [
+		"Elegoo Centauri Carbon 0.4 nozzle",
+		"Elegoo Centauri Carbon 0.6 nozzle",
+		"Elegoo Centauri Carbon 0.8 nozzle"
+	]
+}

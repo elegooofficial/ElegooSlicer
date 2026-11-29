@@ -1,0 +1,37 @@
+{
+	"type": "filament",
+	"name": "Elegoo ASA-CF @ECC",
+	"inherits": "Elegoo ASA @base",
+	"from": "system",
+	"setting_id": "EASACFECC",
+	"instantiation": "true",
+	"pressure_advance": [
+		"0.024"
+	],
+	"nozzle_temperature": [
+		"270"
+	],
+	"nozzle_temperature_initial_layer": [
+		"270"
+	],
+	"fan_max_speed": [
+		"30"
+	],
+	"filament_max_volumetric_speed": [
+		"18"
+	],
+	"textured_plate_temp": [
+		"100"
+	],
+	"textured_plate_temp_initial_layer": [
+		"100"
+	],
+	"compatible_printers": [
+		"Elegoo Centauri Carbon 0.4 nozzle",
+		"Elegoo Centauri Carbon 0.6 nozzle",
+		"Elegoo Centauri Carbon 0.8 nozzle"
+	],
+	"required_nozzle_HRC": [
+		"40"
+	]
+}

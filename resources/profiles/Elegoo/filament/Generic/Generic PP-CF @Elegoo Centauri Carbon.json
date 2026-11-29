@@ -1,0 +1,101 @@
+{
+	"type": "filament",
+	"name": "Generic PP-CF @Elegoo Centauri Carbon",
+	"inherits": "fdm_filament_common",
+	"from": "system",
+	"setting_id": "GPPCF00",
+	"filament_id": "GPPCFB00",
+	"instantiation": "true",
+	"filament_type": [
+		"PP-CF"
+	],
+	"filament_vendor": [
+		"Generic"
+	],
+	"pressure_advance": [
+		"0.024"
+	],
+	"nozzle_temperature": [
+		"235"
+	],
+	"nozzle_temperature_initial_layer": [
+		"235"
+	],
+	"nozzle_temperature_range_low": [
+		"220"
+	],
+	"nozzle_temperature_range_high": [
+		"250"
+	],
+	"cool_plate_temp": [
+		"35"
+	],
+	"cool_plate_temp_initial_layer": [
+		"35"
+	],
+	"eng_plate_temp": [
+		"0"
+	],
+	"eng_plate_temp_initial_layer": [
+		"0"
+	],
+	"hot_plate_temp": [
+		"55"
+	],
+	"hot_plate_temp_initial_layer": [
+		"55"
+	],
+	"textured_plate_temp": [
+		"55"
+	],
+	"textured_plate_temp_initial_layer": [
+		"55"
+	],
+	"additional_cooling_fan_speed": [
+		"70"
+	],
+	"close_fan_the_first_x_layers": [
+		"1"
+	],
+	"fan_cooling_layer_time": [
+		"100"
+	],
+	"fan_min_speed": [
+		"100"
+	],
+	"overhang_fan_threshold": [
+		"50%"
+	],
+	"reduce_fan_stop_start_freq": [
+		"1"
+	],
+	"slow_down_layer_time": [
+		"4"
+	],
+	"slow_down_min_speed": [
+		"10"
+	],
+	"filament_max_volumetric_speed": [
+		"6"
+	],
+	"filament_density": [
+		"1.01"
+	],
+	"temperature_vitrification": [
+		"110"
+	],
+	"required_nozzle_HRC": [
+		"40"
+	],
+	"filament_cost": [
+		"77.99"
+	],
+	"filament_notes": [
+		"Elegoo Centauri Carbon starting point derived from sibling Elegoo presets and the Orca generic. Run flow-rate and max-volumetric-speed calibration for your spool. PP does not stick to PEI: print on PP tape or a PP sheet."
+	],
+	"compatible_printers": [
+		"Elegoo Centauri Carbon 0.4 nozzle",
+		"Elegoo Centauri Carbon 0.6 nozzle",
+		"Elegoo Centauri Carbon 0.8 nozzle"
+	]
+}

@@ -1,0 +1,41 @@
+{
+	"type": "filament",
+	"name": "Generic BVOH @Elegoo Centauri Carbon",
+	"inherits": "fdm_filament_pva",
+	"from": "system",
+	"setting_id": "GBVOH00",
+	"filament_id": "GBVOHB00",
+	"instantiation": "true",
+	"filament_type": [
+		"BVOH"
+	],
+	"pressure_advance": [
+		"0.024"
+	],
+	"cool_plate_temp": [
+		"40"
+	],
+	"cool_plate_temp_initial_layer": [
+		"40"
+	],
+	"filament_max_volumetric_speed": [
+		"8"
+	],
+	"filament_density": [
+		"1.13"
+	],
+	"filament_cost": [
+		"69.99"
+	],
+	"filament_start_gcode": [
+		"; filament start gcode\n{if  (bed_temperature[current_extruder] >55)||(bed_temperature_initial_layer[current_extruder] >55)}M106 P3 S200\n{elsif(bed_temperature[current_extruder] >50)||(bed_temperature_initial_layer[current_extruder] >50)}M106 P3 S150\n{elsif(bed_temperature[current_extruder] >45)||(bed_temperature_initial_layer[current_extruder] >45)}M106 P3 S50\n{endif}\n\n{if activate_air_filtration[current_extruder] && support_air_filtration}\nM106 P3 S{during_print_exhaust_fan_speed_num[current_extruder]} \n{endif}"
+	],
+	"filament_notes": [
+		"Elegoo Centauri Carbon starting point derived from sibling Elegoo presets and the Orca generic. Run flow-rate and max-volumetric-speed calibration for your spool. Keep BVOH dry; it absorbs moisture within hours."
+	],
+	"compatible_printers": [
+		"Elegoo Centauri Carbon 0.4 nozzle",
+		"Elegoo Centauri Carbon 0.6 nozzle",
+		"Elegoo Centauri Carbon 0.8 nozzle"
+	]
+}
