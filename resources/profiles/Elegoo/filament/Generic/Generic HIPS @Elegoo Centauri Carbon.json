@@ -1,0 +1,26 @@
+{
+	"type": "filament",
+	"name": "Generic HIPS @Elegoo Centauri Carbon",
+	"inherits": "fdm_filament_hips",
+	"from": "system",
+	"setting_id": "GHIPS00",
+	"filament_id": "GHIPSB00",
+	"instantiation": "true",
+	"pressure_advance": [
+		"0.024"
+	],
+	"fan_max_speed": [
+		"40"
+	],
+	"filament_max_volumetric_speed": [
+		"12"
+	],
+	"filament_notes": [
+		"Elegoo Centauri Carbon starting point derived from sibling Elegoo presets and the Orca generic. Run flow-rate and max-volumetric-speed calibration for your spool. Also usable as a limonene-soluble support for ABS."
+	],
+	"compatible_printers": [
+		"Elegoo Centauri Carbon 0.4 nozzle",
+		"Elegoo Centauri Carbon 0.6 nozzle",
+		"Elegoo Centauri Carbon 0.8 nozzle"
+	]
+}

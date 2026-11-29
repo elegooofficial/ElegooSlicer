@@ -1,0 +1,32 @@
+{
+	"type": "filament",
+	"name": "Generic TPU 90A @Elegoo Centauri Carbon",
+	"inherits": "fdm_filament_tpu",
+	"from": "system",
+	"setting_id": "GTPU90A00",
+	"filament_id": "GTPUB00",
+	"instantiation": "true",
+	"pressure_advance": [
+		"0.024"
+	],
+	"nozzle_temperature": [
+		"225"
+	],
+	"nozzle_temperature_initial_layer": [
+		"225"
+	],
+	"filament_max_volumetric_speed": [
+		"2.4"
+	],
+	"filament_retraction_length": [
+		"0.4"
+	],
+	"filament_notes": [
+		"Elegoo Centauri Carbon starting point derived from sibling Elegoo presets and the Orca generic. Run flow-rate and max-volumetric-speed calibration for your spool. Load directly into the toolhead; soft TPU cannot be fed through CANVAS."
+	],
+	"compatible_printers": [
+		"Elegoo Centauri Carbon 0.4 nozzle",
+		"Elegoo Centauri Carbon 0.6 nozzle",
+		"Elegoo Centauri Carbon 0.8 nozzle"
+	]
+}

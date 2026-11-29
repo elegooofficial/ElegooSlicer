@@ -1,0 +1,37 @@
+{
+	"type": "filament",
+	"name": "Generic PETG @Elegoo Centauri Carbon",
+	"inherits": "Generic PETG @base",
+	"from": "system",
+	"setting_id": "GPETG00",
+	"instantiation": "true",
+	"pressure_advance": [
+		"0.024"
+	],
+	"fan_min_speed": [
+		"10"
+	],
+	"fan_max_speed": [
+		"40"
+	],
+	"filament_max_volumetric_speed": [
+		"8"
+	],
+	"nozzle_temperature": [
+		"240"
+	],
+	"nozzle_temperature_initial_layer": [
+		"240"
+	],
+	"nozzle_temperature_range_low": [
+		"230"
+	],
+	"nozzle_temperature_range_high": [
+		"270"
+	],
+	"compatible_printers": [
+		"Elegoo Centauri Carbon 0.4 nozzle",
+		"Elegoo Centauri Carbon 0.6 nozzle",
+		"Elegoo Centauri Carbon 0.8 nozzle"
+	]
+}
