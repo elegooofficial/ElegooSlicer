@@ -831,9 +831,15 @@ void GUI_App::post_init()
         mainframe->select_tab(size_t(MainFrame::tp3DEditor));
         plater_->select_view_3D("3D");
         //BBS init the opengl resource here
-        if (!plater_->canvas3D()->get_wxglcanvas()->IsShownOnScreen() ||
-            !plater_->canvas3D()->make_current_for_postinit()) {
-            BOOST_LOG_TRIVIAL(warning) << __FUNCTION__ << ": glcontext not ready, postpone init";
+        const bool gl_shown   = plater_->canvas3D()->get_wxglcanvas()->IsShownOnScreen();
+        const bool gl_current = gl_shown && plater_->canvas3D()->make_current_for_postinit();
+        if (!gl_shown || !gl_current) {
+            // post_init() is retried from the idle loop until the canvas is ready;
+            // throttle the warning so the retries do not flood the log.
+            static unsigned s_postpone_count = 0;
+            if (s_postpone_count++ % 500 == 0)
+                BOOST_LOG_TRIVIAL(warning) << __FUNCTION__ << ": glcontext not ready, postpone init (shown=" << gl_shown
+                                           << ", current=" << gl_current << ", attempt " << s_postpone_count << ")";
             plater_->canvas3D()->enable_render(true);
             plater_->canvas3D()->set_as_dirty();
 #ifdef __linux__
@@ -842,6 +848,10 @@ void GUI_App::post_init()
             // Without this, GL function pointers stay null and the first
             // Preview focus crashes in Camera::apply_viewport.
             m_post_initialized = false;
+            // Allow the idle handler to call post_init() again (the reentrancy guard
+            // would otherwise reject every retry) and tell it not to mark us done.
+            m_post_init_started  = false;
+            m_post_init_deferred = true;
             return;
 #endif
         } else {
@@ -3291,10 +3301,13 @@ bool GUI_App::on_init_inner()
 #ifdef WIN32
             this->mainframe->register_win32_callbacks();
 #endif
+            m_post_init_deferred = false;
             this->post_init();
 
-            update_publish_status();
-            m_post_initialized = true;
+            if (!m_post_init_deferred) {
+                update_publish_status();
+                m_post_initialized = true;
+            }
         }
 
         if (m_post_initialized && app_config->dirty())
