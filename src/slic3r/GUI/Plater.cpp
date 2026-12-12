@@ -4354,7 +4354,8 @@ void Sidebar::can_search()
 class PlaterDropTarget : public wxFileDropTarget
 {
 public:
-    PlaterDropTarget(MainFrame& mainframe, Plater& plater) : m_mainframe(mainframe), m_plater(plater) {
+    PlaterDropTarget(MainFrame& mainframe, Plater& plater, wxWindow* drop_window = nullptr)
+        : m_mainframe(mainframe), m_plater(plater), m_drop_window(drop_window) {
         this->SetDefaultAction(wxDragCopy);
     }
 
@@ -4363,6 +4364,7 @@ public:
 private:
     MainFrame& m_mainframe;
     Plater& m_plater;
+    wxWindow* m_drop_window;
 };
 
 namespace {
@@ -4983,6 +4985,11 @@ bool PlaterDropTarget::OnDropFiles(wxCoord x, wxCoord y, const wxArrayString &fi
     this->MSWUpdateDragImageOnLeave();
 #endif // WIN32
 
+    // Child drop targets receive coordinates relative to their own window.
+    // Capture the screen position before switching from Preview to Prepare.
+    const wxPoint drop_screen = m_drop_window
+        ? m_drop_window->ClientToScreen(wxPoint(x, y)) : wxPoint();
+
     m_mainframe.Raise();
     m_mainframe.select_tab(size_t(MainFrame::tp3DEditor));
     if (wxGetApp().is_editor())
@@ -4995,7 +5002,10 @@ bool PlaterDropTarget::OnDropFiles(wxCoord x, wxCoord y, const wxArrayString &fi
         if (file_extension.CmpNoCase(".svg") == 0) {
             // BBS: GUI refactor: move sidebar to the left
             const wxPoint offset  = m_plater.GetPosition() + m_plater.p->current_panel->GetPosition();
-            Vec2d mouse_position(x - offset.x, y - offset.y);
+            const wxPoint canvas_position = m_drop_window
+                ? m_plater.p->view3D->get_wxglcanvas()->ScreenToClient(drop_screen)
+                : wxPoint(x - offset.x, y - offset.y);
+            Vec2d mouse_position(canvas_position.x, canvas_position.y);
             // Scale for retina displays
             const GLCanvas3D *canvas = m_plater.canvas3D();
             canvas->apply_retina_scale(mouse_position);
@@ -5409,8 +5419,16 @@ Plater::priv::priv(Plater *q, MainFrame *main_frame)
         //q->Bind(EVT_GLVIEWTOOLBAR_ASSEMBLE, [q](SimpleEvent&) { q->select_view_3D("Assemble"); });
     }
 
-    // Drop target:
-    q->SetDropTarget(new PlaterDropTarget(*main_frame, *q));   // if my understanding is right, wxWindow takes the owenership
+    // Drop target (each window owns its own target).
+    q->SetDropTarget(new PlaterDropTarget(*main_frame, *q));
+#ifdef WIN32
+    // Register the native OpenGL child windows as drop targets too. On
+    // Windows, a drop over a child HWND may not reach the parent plater.
+    if (wxGetApp().is_editor()) {
+        view3D_canvas->SetDropTarget(new PlaterDropTarget(*main_frame, *q, view3D_canvas));
+        preview_canvas->SetDropTarget(new PlaterDropTarget(*main_frame, *q, preview_canvas));
+    }
+#endif
     q->Layout();
 
     apply_color_mode();
