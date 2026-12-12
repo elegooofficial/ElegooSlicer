@@ -1,0 +1,34 @@
+diff --git a/src/unix/glegl.cpp b/src/unix/glegl.cpp
+index 01ec76d..0d6949e 100644
+--- a/src/unix/glegl.cpp
++++ b/src/unix/glegl.cpp
+@@ -773,6 +773,29 @@ EGLConfig wxGLCanvasEGL::InitConfig(const wxGLAttributes& dispAttrs)
+         return nullptr;
+     }
+ 
++    // EGL_RENDERABLE_TYPE defaults to EGL_OPENGL_ES_BIT (OpenGL ES 1.x). Mesa
++    // builds without GLES1 then match no config at all, so explicitly ask for
++    // desktop OpenGL (which is what eglBindAPI(EGL_OPENGL_API) uses) unless
++    // the caller already specified a renderable type.
++    std::vector<EGLint> attrsWithType;
++    {
++        bool hasRenderableType = false;
++        for ( int i = 0; attrsList[i] != EGL_NONE; i += 2 )
++        {
++            if ( attrsList[i] == EGL_RENDERABLE_TYPE )
++                hasRenderableType = true;
++            attrsWithType.push_back(attrsList[i]);
++            attrsWithType.push_back(attrsList[i + 1]);
++        }
++        if ( !hasRenderableType )
++        {
++            attrsWithType.push_back(EGL_RENDERABLE_TYPE);
++            attrsWithType.push_back(EGL_OPENGL_BIT);
++        }
++        attrsWithType.push_back(EGL_NONE);
++        attrsList = attrsWithType.data();
++    }
++
+     EGLDisplay dpy = GetDisplay();
+     if ( dpy == EGL_NO_DISPLAY ) {
+         wxFAIL_MSG("Unable to get EGL Display");
