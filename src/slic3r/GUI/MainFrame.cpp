@@ -2195,6 +2195,8 @@ wxBoxSizer* MainFrame::create_side_tools()
                 export_gcode_btn->Bind(wxEVT_BUTTON, [this, p](wxCommandEvent&) {
                     m_print_btn->SetLabel(_L("Export G-code file"));
                     m_print_select = eExportGcode;
+                    wxGetApp().app_config->set("last_print_action", "export_gcode");
+                    wxGetApp().app_config->save();
                     m_print_enable = get_enable_print_status();
                     m_print_btn->Enable(m_print_enable);
                     this->Layout();
@@ -2208,6 +2210,8 @@ wxBoxSizer* MainFrame::create_side_tools()
                 send_gcode_btn->Bind(wxEVT_BUTTON, [this, p](wxCommandEvent&) {
                     m_print_btn->SetLabel(_L("Print"));
                     m_print_select = eSendGcode;
+                    wxGetApp().app_config->set("last_print_action", "print");
+                    wxGetApp().app_config->save();
                     m_print_enable = get_enable_print_status();
                     m_print_btn->Enable(m_print_enable);
                     this->Layout();
@@ -2227,6 +2231,8 @@ wxBoxSizer* MainFrame::create_side_tools()
                     export_sliced_file_btn->Bind(wxEVT_BUTTON, [this, p](wxCommandEvent&) {
                         m_print_btn->SetLabel(_L("Export plate sliced file"));
                         m_print_select = eExportSlicedFile;
+                        wxGetApp().app_config->set("last_print_action", "export_sliced_file");
+                        wxGetApp().app_config->save();
                         m_print_enable = get_enable_print_status();
                         m_print_btn->Enable(m_print_enable);
                         this->Layout();
@@ -4361,6 +4367,28 @@ void MainFrame::on_config_changed(DynamicPrintConfig* config) const
 
 void MainFrame::set_print_button_to_default(PrintSelectType select_type)
 {
+    // Keep the user's last explicit choice across preset updates and restarts.
+    // Printers using the third-party menu default to Print when supported.
+    const auto preset_bundle = wxGetApp().preset_bundle;
+    if (preset_bundle && !preset_bundle->is_bbl_vendor()) {
+        const auto& cfg = preset_bundle->printers.get_edited_preset().config;
+        const auto* print_host = cfg.option<ConfigOptionString>("print_host");
+        const auto* use_3mf = cfg.option<ConfigOptionBool>("use_3mf");
+        const bool supports_print = PrintHost::support_device_list_management(cfg) ||
+                                    (print_host && !print_host->value.empty());
+        const bool supports_sliced_export = use_3mf && use_3mf->value;
+        const auto last_action = wxGetApp().app_config->get("last_print_action");
+
+        if (last_action == "export_gcode")
+            select_type = eExportGcode;
+        else if (last_action == "export_sliced_file" && supports_sliced_export)
+            select_type = eExportSlicedFile;
+        else if ((last_action.empty() || last_action == "print") && supports_print)
+            select_type = eSendGcode;
+        else
+            select_type = supports_sliced_export ? eExportSlicedFile : eExportGcode;
+    }
+
     if (select_type == PrintSelectType::ePrintPlate) {
         m_print_btn->SetLabel(_L("Print plate"));
         m_print_select = ePrintPlate;
@@ -4379,7 +4407,7 @@ void MainFrame::set_print_button_to_default(PrintSelectType select_type)
         m_print_btn->SetLabel(_L("Export G-code file"));
         m_print_select = eExportGcode;
         if (m_print_enable)
-            m_print_enable = get_enable_print_status() && can_send_gcode();
+            m_print_enable = get_enable_print_status();
         m_print_btn->Enable(m_print_enable);
         this->Layout();
     } else if (select_type == PrintSelectType::eExportSlicedFile) {
