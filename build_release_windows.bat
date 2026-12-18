@@ -29,7 +29,7 @@ if "%1" == "help" (
     echo   debug        - Build in Debug mode
     echo   debuginfo    - Build in RelWithDebInfo mode with debug symbols
     echo   pack         - Pack dependencies into zip file
-    echo   dlweb        - Download web dependencies default: skip download
+    echo   dlweb        - Force web dependency download; otherwise download if missing
 echo   uploadpdb    - Upload PDB debug symbols to Sentry
     echo   vs2019       - Select Visual Studio vs2019 toolchain
     echo   vs2026       - Select Visual Studio vs2026 toolchain default is vs2022
@@ -116,6 +116,19 @@ shift
 goto loop
 :args_end
 
+@REM The Device tab web bundles are not tracked in Git. Fetch them on a fresh build,
+@REM but reuse existing bundles unless dlweb was explicitly requested.
+set "WEB_DEPS_DIR=resources\plugins\elegoolink\web"
+if "%only_deps%"=="OFF" if "%only_pack%"=="OFF" (
+    if not exist "%WEB_DEPS_DIR%\lan_service_web\index.html" (
+        echo [INFO] LAN web dependencies missing, enabling download.
+        set dlweb=ON
+    )
+    if not exist "%WEB_DEPS_DIR%\cloud_service_web\index.html" (
+        echo [INFO] Cloud web dependencies missing, enabling download.
+        set dlweb=ON
+    )
+)
 
 echo.
 echo ============================================================================
@@ -187,10 +200,21 @@ if "%dlweb%"=="ON" (
     endlocal
 ) else (
     echo.
-    echo [INFO] Skipping web dependencies download use 'dlweb' parameter to enable
+    echo [INFO] Skipping web dependencies download. Use 'dlweb' to force refresh.
     echo.
 )
 
+@REM Do not build a slicer with an incomplete Device tab.
+if "%only_deps%"=="OFF" if "%only_pack%"=="OFF" (
+    if not exist "%WEB_DEPS_DIR%\lan_service_web\index.html" (
+        echo [ERROR] Missing LAN web entry point: %WEB_DEPS_DIR%\lan_service_web\index.html
+        goto error_end
+    )
+    if not exist "%WEB_DEPS_DIR%\cloud_service_web\index.html" (
+        echo [ERROR] Missing cloud web entry point: %WEB_DEPS_DIR%\cloud_service_web\index.html
+        goto error_end
+    )
+)
 
 setlocal DISABLEDELAYEDEXPANSION 
 cd deps
