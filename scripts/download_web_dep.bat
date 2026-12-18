@@ -83,6 +83,12 @@ if !ERRORLEVEL! neq 0 (
     exit /b 1
 )
 
+REM Confirm the expected HTML entry point was actually extracted.
+if not exist "%LAN_WEB_PATH%\index.html" (
+    echo ERROR: Missing %LAN_WEB_PATH%\index.html after extraction.
+    exit /b 1
+)
+
 del "%LAN_WEB_NAME%.zip"
 if !ERRORLEVEL! neq 0 (
     echo WARNING: Failed to delete %LAN_WEB_NAME%.zip
@@ -131,6 +137,12 @@ powershell -Command "$ErrorActionPreference='Stop'; try { Expand-Archive -Path '
 if !ERRORLEVEL! neq 0 (
     echo ERROR: Failed to extract %CLOUD_WEB_NAME%.zip. The file may be corrupted.
     del "%CLOUD_WEB_NAME%.zip" 2>nul
+    exit /b 1
+)
+
+REM Confirm the expected HTML entry point was actually extracted.
+if not exist "%CLOUD_WEB_PATH%\index.html" (
+    echo ERROR: Missing %CLOUD_WEB_PATH%\index.html after extraction.
     exit /b 1
 )
 

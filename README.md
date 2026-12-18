@@ -57,6 +57,7 @@ ElegooSlicer is an open-source slicer compatible with most FDM printers. Current
       - You will require CMake version 3.13 or later (and below 4.0 on Windows), which is available [on their website](https://cmake.org/download/).
       - Strawberry Perl is [available on their GitHub repository](https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/).
   - Run `build_release_windows.bat` in `x64 Native Tools Command Prompt for VS 2022`
+  - The Windows build script downloads the Device tab web dependencies automatically if their entry points are missing. Use the `dlweb` argument to force a fresh download. To repair a source-tree build without recompiling, run `scripts\download_web_dep.bat` from the repository root.
   - Note: Don't forget to run `git lfs pull` after cloning the repository to download tools on Windows
 
 - Mac 64-bit  
