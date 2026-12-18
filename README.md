@@ -72,6 +72,10 @@ ElegooSlicer is an open-source slicer compatible with most FDM printers. Current
           - Run => Options tab => Document Versions: uncheck `Allow debugging when browsing versions`
       - menu bar: Product => Run
 
+- Linux 64-bit
+  - Run `./build_linux.sh -u` to install the system dependencies (requires sudo), then `./build_linux.sh -dsi` to build the dependencies, the slicer, and the AppImage.
+  - The Linux build script downloads the Device tab web dependencies automatically if their entry points are missing. Use the `-w` flag to force a fresh download. To repair a source-tree build without recompiling, run `scripts/download_web_dep.sh` from the repository root.
+
 
 # Developer tools
 

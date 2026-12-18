@@ -91,7 +91,13 @@ else
         echo "ERROR: Failed to extract $LAN_WEB_NAME.zip. Exiting."
         exit 1
     fi
-    
+
+    # Confirm the expected HTML entry point was actually extracted.
+    if [ ! -f "$LAN_WEB_PATH/index.html" ]; then
+        echo "ERROR: Missing $LAN_WEB_PATH/index.html after extraction."
+        exit 1
+    fi
+
     rm "$LAN_WEB_NAME.zip"
     if [ $? -ne 0 ]; then
         echo "WARNING: Failed to delete $LAN_WEB_NAME.zip"
@@ -132,7 +138,13 @@ else
         echo "ERROR: Failed to extract $CLOUD_WEB_NAME.zip. Exiting."
         exit 1
     fi
-    
+
+    # Confirm the expected HTML entry point was actually extracted.
+    if [ ! -f "$CLOUD_WEB_PATH/index.html" ]; then
+        echo "ERROR: Missing $CLOUD_WEB_PATH/index.html after extraction."
+        exit 1
+    fi
+
     rm "$CLOUD_WEB_NAME.zip"
     if [ $? -ne 0 ]; then
         echo "WARNING: Failed to delete $CLOUD_WEB_NAME.zip"
