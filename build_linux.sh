@@ -30,7 +30,7 @@ function usage() {
     echo "   -S: upload ELF debug symbols to Sentry after build"
     echo "   -t: build tests (optional), requires -s flag"
     echo "   -u: install system dependencies (asks for sudo password; build prerequisite)"
-    echo "   -w: download web dependencies"
+    echo "   -w: force web dependency download; otherwise download if missing (slicer builds)"
     echo "For a first use, you want to './${SCRIPT_NAME} -u'"
     echo "   and then './${SCRIPT_NAME} -dsi'"
     echo "For a GitHub Actions-like Linux build locally, use './${SCRIPT_NAME} -g -istrL'"
@@ -503,6 +503,20 @@ echo "Changing date in version..."
 }
 echo "done"
 
+# The Device tab web bundles are not tracked in Git. Fetch them when building
+# the slicer, but reuse existing bundles unless -w was explicitly requested.
+WEB_DEPS_DIR="resources/plugins/elegoolink/web"
+if [ -n "${BUILD_ELEGOO}" ] && [ -z "${DOWNLOAD_WEB}" ]; then
+    if [ ! -f "${WEB_DEPS_DIR}/lan_service_web/index.html" ]; then
+        echo "[INFO] LAN web dependencies missing, enabling download."
+        DOWNLOAD_WEB="1"
+    fi
+    if [ ! -f "${WEB_DEPS_DIR}/cloud_service_web/index.html" ]; then
+        echo "[INFO] Cloud web dependencies missing, enabling download."
+        DOWNLOAD_WEB="1"
+    fi
+fi
+
 # Download web dependencies if requested
 if [ "1" == "${DOWNLOAD_WEB}" ]; then
     echo "============================================================================"
@@ -529,8 +543,20 @@ if [ "1" == "${DOWNLOAD_WEB}" ]; then
     echo
 else
     echo
-    echo "[INFO] Skipping web dependencies download, use '-w' parameter to enable"
+    echo "[INFO] Skipping web dependencies download. Use '-w' to force refresh."
     echo
+fi
+
+# Do not build a slicer with an incomplete Device tab.
+if [ -n "${BUILD_ELEGOO}" ]; then
+    if [ ! -f "${WEB_DEPS_DIR}/lan_service_web/index.html" ]; then
+        echo "[ERROR] Missing LAN web entry point: ${WEB_DEPS_DIR}/lan_service_web/index.html"
+        exit 1
+    fi
+    if [ ! -f "${WEB_DEPS_DIR}/cloud_service_web/index.html" ]; then
+        echo "[ERROR] Missing cloud web entry point: ${WEB_DEPS_DIR}/cloud_service_web/index.html"
+        exit 1
+    fi
 fi
 
 if [[ -z "${SKIP_RAM_CHECK}" ]] ; then

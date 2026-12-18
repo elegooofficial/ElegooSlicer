@@ -45,7 +45,7 @@ generate_clangd_config.bat debuginfo # RelWithDebInfo
 
 **macOS**：`-d`（依赖）、`-s`（切片器）、`-x`（Ninja）、`-a <arch>`（架构）、`-t <version>`（目标版本）、`-c <config>`（Debug/Release）、`-p`（打包）、`-e`（测试环境）、`-w`（Web 依赖）、`-b`（跳过 CMake）、`-1`（单核）、`-n`（每日构建）
 
-**Linux**：`-u`（更新依赖，需 sudo）、`-d`（依赖）、`-s`（切片器）、`-i`（AppImage）、`-r`（跳过检查）、`-c`（清理）、`-1`（单核）、`-b`（Debug）
+**Linux**：`-u`（更新依赖，需 sudo）、`-d`（依赖）、`-s`（切片器）、`-i`（AppImage）、`-r`（跳过检查）、`-c`（清理）、`-1`（单核）、`-b`（Debug）、`-w`（网页依赖）
 
 ## 测试
 

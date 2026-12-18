@@ -45,7 +45,7 @@ generate_clangd_config.bat debuginfo # RelWithDebInfo
 
 **macOS**: `-d` (deps), `-s` (slicer), `-x` (Ninja), `-a <arch>`, `-t <version>`, `-c <config>`, `-p` (pack), `-e` (test env), `-w` (web deps), `-b` (skip cmake), `-1` (single core), `-n` (nightly)
 
-**Linux**: `-u` (update deps, sudo), `-d` (deps), `-s` (slicer), `-i` (AppImage), `-r` (skip checks), `-c` (clean), `-1` (single core), `-b` (debug)
+**Linux**: `-u` (update deps, sudo), `-d` (deps), `-s` (slicer), `-i` (AppImage), `-r` (skip checks), `-c` (clean), `-1` (single core), `-b` (debug), `-w` (web deps)
 
 ## Testing
 
