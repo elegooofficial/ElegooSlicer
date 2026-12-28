@@ -1931,6 +1931,494 @@
         {
             "name": "COEX PLA+Silk @System",
             "sub_path": "filament/COEX/COEX PLA+Silk @System.json"
+        },
+        {
+            "name": "NOVTAU ABS @base",
+            "sub_path": "filament/NOVTAU/NOVTAU ABS @base.json"
+        },
+        {
+            "name": "NOVTAU ABS-CF @base",
+            "sub_path": "filament/NOVTAU/NOVTAU ABS-CF @base.json"
+        },
+        {
+            "name": "NOVTAU ABS-ESD @base",
+            "sub_path": "filament/NOVTAU/NOVTAU ABS-ESD @base.json"
+        },
+        {
+            "name": "NOVTAU ABS-FR @base",
+            "sub_path": "filament/NOVTAU/NOVTAU ABS-FR @base.json"
+        },
+        {
+            "name": "NOVTAU ABS-GF @base",
+            "sub_path": "filament/NOVTAU/NOVTAU ABS-GF @base.json"
+        },
+        {
+            "name": "NOVTAU ASA @base",
+            "sub_path": "filament/NOVTAU/NOVTAU ASA @base.json"
+        },
+        {
+            "name": "NOVTAU ASA-CF @base",
+            "sub_path": "filament/NOVTAU/NOVTAU ASA-CF @base.json"
+        },
+        {
+            "name": "NOVTAU ASA-GF @base",
+            "sub_path": "filament/NOVTAU/NOVTAU ASA-GF @base.json"
+        },
+        {
+            "name": "NOVTAU HIPS @base",
+            "sub_path": "filament/NOVTAU/NOVTAU HIPS @base.json"
+        },
+        {
+            "name": "NOVTAU PA6 @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PA6 @base.json"
+        },
+        {
+            "name": "NOVTAU PA6-CF @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PA6-CF @base.json"
+        },
+        {
+            "name": "NOVTAU PC @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PC @base.json"
+        },
+        {
+            "name": "NOVTAU PC-ABS @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PC-ABS @base.json"
+        },
+        {
+            "name": "NOVTAU PEBA @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PEBA @base.json"
+        },
+        {
+            "name": "NOVTAU PET-CF @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PET-CF @base.json"
+        },
+        {
+            "name": "NOVTAU PETG Basic @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Basic @base.json"
+        },
+        {
+            "name": "NOVTAU PETG Chameleon @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Chameleon @base.json"
+        },
+        {
+            "name": "NOVTAU PETG Glow @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Glow @base.json"
+        },
+        {
+            "name": "NOVTAU PETG HT @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG HT @base.json"
+        },
+        {
+            "name": "NOVTAU PETG Marble @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Marble @base.json"
+        },
+        {
+            "name": "NOVTAU PETG Matte @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Matte @base.json"
+        },
+        {
+            "name": "NOVTAU PETG Metallic @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Metallic @base.json"
+        },
+        {
+            "name": "NOVTAU PETG Multi-Color @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Multi-Color @base.json"
+        },
+        {
+            "name": "NOVTAU PETG Sparkle @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Sparkle @base.json"
+        },
+        {
+            "name": "NOVTAU PETG Translucent @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Translucent @base.json"
+        },
+        {
+            "name": "NOVTAU PETG-CF @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG-CF @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Basic @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Basic @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Basic Gradient @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Basic Gradient @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Chameleon @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Chameleon @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Glow @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Glow @base.json"
+        },
+        {
+            "name": "NOVTAU PLA High-Speed @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA High-Speed @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Lite @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Lite @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Marble @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Marble @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Matte @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Matte @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Matte Multi-Color @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Matte Multi-Color @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Metal @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Metal @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Pearl @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Pearl @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Photochromic @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Photochromic @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Silk Multi-Color @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Silk Multi-Color @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Silk+ @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Silk+ @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Sparkle @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Sparkle @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Thermochromic @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Thermochromic @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Tough+ @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Tough+ @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Translucent @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Translucent @base.json"
+        },
+        {
+            "name": "NOVTAU PLA Wood @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Wood @base.json"
+        },
+        {
+            "name": "NOVTAU PLA-CF @base",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA-CF @base.json"
+        },
+        {
+            "name": "NOVTAU POM @base",
+            "sub_path": "filament/NOVTAU/NOVTAU POM @base.json"
+        },
+        {
+            "name": "NOVTAU Sign Letter Blackout @base",
+            "sub_path": "filament/NOVTAU/NOVTAU Sign Letter Blackout @base.json"
+        },
+        {
+            "name": "NOVTAU TPU 72D @base",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 72D @base.json"
+        },
+        {
+            "name": "NOVTAU TPU 75A @base",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 75A @base.json"
+        },
+        {
+            "name": "NOVTAU TPU 75D @base",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 75D @base.json"
+        },
+        {
+            "name": "NOVTAU TPU 80A @base",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 80A @base.json"
+        },
+        {
+            "name": "NOVTAU TPU 85A @base",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 85A @base.json"
+        },
+        {
+            "name": "NOVTAU TPU 90A @base",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 90A @base.json"
+        },
+        {
+            "name": "NOVTAU TPU 95A High-Flow @base",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 95A High-Flow @base.json"
+        },
+        {
+            "name": "NOVTAU TPU 98A @base",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 98A @base.json"
+        },
+        {
+            "name": "NOVTAU TPU Antibacterial @base",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU Antibacterial @base.json"
+        },
+        {
+            "name": "NOVTAU TPU Flexible @base",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU Flexible @base.json"
+        },
+        {
+            "name": "NOVTAU TPU Glow @base",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU Glow @base.json"
+        },
+        {
+            "name": "NOVTAU TPU Multi-Color @base",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU Multi-Color @base.json"
+        },
+        {
+            "name": "NOVTAU TPU Silk @base",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU Silk @base.json"
+        },
+        {
+            "name": "NOVTAU ABS @System",
+            "sub_path": "filament/NOVTAU/NOVTAU ABS @System.json"
+        },
+        {
+            "name": "NOVTAU ABS-CF @System",
+            "sub_path": "filament/NOVTAU/NOVTAU ABS-CF @System.json"
+        },
+        {
+            "name": "NOVTAU ABS-ESD @System",
+            "sub_path": "filament/NOVTAU/NOVTAU ABS-ESD @System.json"
+        },
+        {
+            "name": "NOVTAU ABS-FR @System",
+            "sub_path": "filament/NOVTAU/NOVTAU ABS-FR @System.json"
+        },
+        {
+            "name": "NOVTAU ABS-GF @System",
+            "sub_path": "filament/NOVTAU/NOVTAU ABS-GF @System.json"
+        },
+        {
+            "name": "NOVTAU ASA @System",
+            "sub_path": "filament/NOVTAU/NOVTAU ASA @System.json"
+        },
+        {
+            "name": "NOVTAU ASA-CF @System",
+            "sub_path": "filament/NOVTAU/NOVTAU ASA-CF @System.json"
+        },
+        {
+            "name": "NOVTAU ASA-GF @System",
+            "sub_path": "filament/NOVTAU/NOVTAU ASA-GF @System.json"
+        },
+        {
+            "name": "NOVTAU HIPS @System",
+            "sub_path": "filament/NOVTAU/NOVTAU HIPS @System.json"
+        },
+        {
+            "name": "NOVTAU PA6 @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PA6 @System.json"
+        },
+        {
+            "name": "NOVTAU PA6-CF @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PA6-CF @System.json"
+        },
+        {
+            "name": "NOVTAU PC @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PC @System.json"
+        },
+        {
+            "name": "NOVTAU PC-ABS @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PC-ABS @System.json"
+        },
+        {
+            "name": "NOVTAU PEBA @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PEBA @System.json"
+        },
+        {
+            "name": "NOVTAU PET-CF @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PET-CF @System.json"
+        },
+        {
+            "name": "NOVTAU PETG Basic @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Basic @System.json"
+        },
+        {
+            "name": "NOVTAU PETG Chameleon @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Chameleon @System.json"
+        },
+        {
+            "name": "NOVTAU PETG Glow @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Glow @System.json"
+        },
+        {
+            "name": "NOVTAU PETG HT @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG HT @System.json"
+        },
+        {
+            "name": "NOVTAU PETG Marble @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Marble @System.json"
+        },
+        {
+            "name": "NOVTAU PETG Matte @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Matte @System.json"
+        },
+        {
+            "name": "NOVTAU PETG Metallic @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Metallic @System.json"
+        },
+        {
+            "name": "NOVTAU PETG Multi-Color @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Multi-Color @System.json"
+        },
+        {
+            "name": "NOVTAU PETG Sparkle @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Sparkle @System.json"
+        },
+        {
+            "name": "NOVTAU PETG Translucent @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG Translucent @System.json"
+        },
+        {
+            "name": "NOVTAU PETG-CF @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PETG-CF @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Basic @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Basic @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Basic Gradient @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Basic Gradient @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Chameleon @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Chameleon @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Glow @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Glow @System.json"
+        },
+        {
+            "name": "NOVTAU PLA High-Speed @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA High-Speed @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Lite @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Lite @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Marble @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Marble @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Matte @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Matte @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Matte Multi-Color @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Matte Multi-Color @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Metal @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Metal @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Pearl @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Pearl @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Photochromic @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Photochromic @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Silk Multi-Color @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Silk Multi-Color @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Silk+ @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Silk+ @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Sparkle @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Sparkle @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Thermochromic @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Thermochromic @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Tough+ @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Tough+ @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Translucent @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Translucent @System.json"
+        },
+        {
+            "name": "NOVTAU PLA Wood @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA Wood @System.json"
+        },
+        {
+            "name": "NOVTAU PLA-CF @System",
+            "sub_path": "filament/NOVTAU/NOVTAU PLA-CF @System.json"
+        },
+        {
+            "name": "NOVTAU POM @System",
+            "sub_path": "filament/NOVTAU/NOVTAU POM @System.json"
+        },
+        {
+            "name": "NOVTAU Sign Letter Blackout @System",
+            "sub_path": "filament/NOVTAU/NOVTAU Sign Letter Blackout @System.json"
+        },
+        {
+            "name": "NOVTAU TPU 72D @System",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 72D @System.json"
+        },
+        {
+            "name": "NOVTAU TPU 75A @System",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 75A @System.json"
+        },
+        {
+            "name": "NOVTAU TPU 75D @System",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 75D @System.json"
+        },
+        {
+            "name": "NOVTAU TPU 80A @System",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 80A @System.json"
+        },
+        {
+            "name": "NOVTAU TPU 85A @System",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 85A @System.json"
+        },
+        {
+            "name": "NOVTAU TPU 90A @System",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 90A @System.json"
+        },
+        {
+            "name": "NOVTAU TPU 95A High-Flow @System",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 95A High-Flow @System.json"
+        },
+        {
+            "name": "NOVTAU TPU 98A @System",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU 98A @System.json"
+        },
+        {
+            "name": "NOVTAU TPU Antibacterial @System",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU Antibacterial @System.json"
+        },
+        {
+            "name": "NOVTAU TPU Flexible @System",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU Flexible @System.json"
+        },
+        {
+            "name": "NOVTAU TPU Glow @System",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU Glow @System.json"
+        },
+        {
+            "name": "NOVTAU TPU Multi-Color @System",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU Multi-Color @System.json"
+        },
+        {
+            "name": "NOVTAU TPU Silk @System",
+            "sub_path": "filament/NOVTAU/NOVTAU TPU Silk @System.json"
         }
     ],
     "process_list": [],
