@@ -148,10 +148,14 @@ static int run_script(const std::string &script, const std::string &gcode, std::
     // POSIX
 
 #include <cstdlib>   // getenv()
+#include <cstring>   // strerror()
+#include <cerrno>
 #include <sstream>
-#include <boost/process.hpp>
+#include <spawn.h>
+#include <unistd.h>
+#include <sys/wait.h>
 
-namespace process = boost::process;
+extern "C" char **environ;
 
 static int run_script(const std::string &script, const std::string &gcode, std::string &std_err)
 {
@@ -170,19 +174,55 @@ static int run_script(const std::string &script, const std::string &gcode, std::
 
     BOOST_LOG_TRIVIAL(debug) << boost::format("Executing script, shell: %1%, command: %2%") % shell % command;
 
-    process::ipstream istd_err;
-    process::child child(shell, "-c", command, process::std_err > istd_err);
+    int err_pipe[2];
+    if (::pipe(err_pipe) != 0)
+        throw Slic3r::RuntimeError(std::string("Failed creating a pipe for the post-processing script: ") + strerror(errno));
 
-    std_err.clear();
-    std::string line;
+    posix_spawn_file_actions_t actions;
+    posix_spawn_file_actions_init(&actions);
+    posix_spawn_file_actions_adddup2(&actions, err_pipe[1], STDERR_FILENO);
+    posix_spawn_file_actions_addclose(&actions, err_pipe[0]);
+    posix_spawn_file_actions_addclose(&actions, err_pipe[1]);
 
-    while (child.running() && std::getline(istd_err, line)) {
-        std_err.append(line);
-        std_err.push_back('\n');
+    char *const argv[] = { const_cast<char*>(shell), const_cast<char*>("-c"), const_cast<char*>(command.c_str()), nullptr };
+
+    // posix_spawn(), not boost::process / fork()+exec(): on macOS the fork()ed child of this
+    // process dies with a fatal exception before it reaches exec(), and waitpid() then reports
+    // SIGKILL, which boost::process::child::exit_code() hands back as a bogus exit code 9.
+    // posix_spawn() leaves no user-space window in the child - the kernel applies the file
+    // actions and execs.
+    pid_t pid = -1;
+    const int spawn_errno = ::posix_spawnp(&pid, shell, &actions, nullptr, argv, environ);
+    posix_spawn_file_actions_destroy(&actions);
+    ::close(err_pipe[1]);
+    if (spawn_errno != 0) {
+        ::close(err_pipe[0]);
+        throw Slic3r::RuntimeError((boost::format("Failed starting the post-processing script %1% through %2%: %3%")
+            % script % shell % strerror(spawn_errno)).str());
     }
 
-    child.wait();
-    return child.exit_code();
+    std_err.clear();
+    char    buffer[4096];
+    ssize_t nread;
+    while ((nread = ::read(err_pipe[0], buffer, sizeof(buffer))) != 0) {
+        if (nread < 0) {
+            if (errno == EINTR)
+                continue;
+            break;
+        }
+        std_err.append(buffer, size_t(nread));
+    }
+    ::close(err_pipe[0]);
+
+    int status = 0;
+    while (::waitpid(pid, &status, 0) == -1 && errno == EINTR) ;
+
+    if (WIFSIGNALED(status)) {
+        // Don't fold the signal number into the exit code the way boost::process did.
+        std_err.append((boost::format("Terminated by signal %1%.\n") % WTERMSIG(status)).str());
+        return 128 + WTERMSIG(status);
+    }
+    return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
 }
 
 #endif
